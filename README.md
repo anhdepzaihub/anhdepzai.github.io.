@@ -1,3 +1,3 @@
 <div align="center">
-  <img src="./text-move.svg" alt="ANHDEPZAI" width="100%" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=35&pause=1000&color=00F7FF&center=true&vCenter=true&width=435&lines=ANHDEPZAI" alt="ANHDEPZAI" />
 </div>
