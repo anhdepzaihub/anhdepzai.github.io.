@@ -3,436 +3,241 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d1b">
-<meta name="description" content="ANHDEPZAI - Website công cụ trực tuyến và thư viện Lua Script.">
-<title>ANHDEPZAI | Online Tools</title>
+<title>ANHDEPZAI | ONLINE TOOLS</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#080d1b;
+--glass:rgba(255,255,255,.07);
+--border:rgba(255,255,255,.13);
+--blue:#438cff;
+--purple:#9b68ff;
+--muted:#aab8d0;
 }
-
-:root {
-    --bg: #080d1b;
-    --blue: #438cff;
-    --purple: #9b68ff;
-    --text: #ffffff;
-    --muted: #a5b1c9;
-    --glass: rgba(255,255,255,.065);
-    --border: rgba(255,255,255,.12);
+html{scroll-behavior:smooth}
+body{
+background:
+radial-gradient(circle at 10% 10%,#17477b 0,transparent 35%),
+radial-gradient(circle at 90% 70%,#45216a 0,transparent 35%),
+var(--bg);
+color:white;
+font-family:Arial,sans-serif;
+min-height:100vh;
 }
-
-html {
-    scroll-behavior: smooth;
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+.container{width:92%;max-width:1100px;margin:auto}
+.glass{
+background:var(--glass);
+border:1px solid var(--border);
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
+border-radius:20px;
+box-shadow:0 15px 45px #0003;
 }
-
-body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: Arial, sans-serif;
-    overflow-x: hidden;
+header{
+position:sticky;top:0;z-index:100;
+background:#080d1bdc;
+backdrop-filter:blur(20px);
+border-bottom:1px solid var(--border);
 }
-
-body::before,
-body::after {
-    content: "";
-    position: fixed;
-    width: 320px;
-    height: 320px;
-    border-radius: 50%;
-    filter: blur(110px);
-    opacity: .35;
-    z-index: -1;
-    pointer-events: none;
+nav{
+height:70px;
+display:flex;
+align-items:center;
+justify-content:space-between;
 }
-
-body::before {
-    background: #176bff;
-    top: 5%;
-    left: -120px;
+.logo{font-size:22px;font-weight:900}
+.logo span{color:#58a5ff}
+.links{display:flex;gap:23px}
+.links a{color:var(--muted);font-size:14px}
+.links a:hover{color:white}
+.menu{
+display:none;
+background:var(--glass);
+color:white;
+border:1px solid var(--border);
+padding:9px 13px;
+border-radius:10px;
 }
-
-body::after {
-    background: #8b35ff;
-    bottom: 0;
-    right: -120px;
+.hero{
+min-height:510px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:70px 10px;
 }
-
-a {
-    color: inherit;
-    text-decoration: none;
+.badge{
+padding:8px 15px;
+border:1px solid #438cff66;
+background:#438cff19;
+border-radius:30px;
+color:#9bc8ff;
+font-size:12px;
 }
-
-button {
-    font: inherit;
-    cursor: pointer;
+h1{
+font-size:clamp(38px,8vw,72px);
+line-height:1.1;
+margin:25px 0 15px;
 }
-
-.container {
-    width: min(1100px, 92%);
-    margin: auto;
+.gradient{
+background:linear-gradient(90deg,#48a4ff,#b276ff);
+background-clip:text;
+color:transparent;
 }
-
-/* NAVBAR */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(8,13,27,.78);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
+.hero p{
+max-width:580px;
+color:var(--muted);
+line-height:1.8;
+margin-bottom:25px;
 }
-
-.navbar {
-    height: 70px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.buttons{
+display:flex;
+gap:12px;
+justify-content:center;
+flex-wrap:wrap;
 }
-
-.logo {
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: 1px;
+.btn{
+padding:12px 20px;
+border-radius:11px;
+border:1px solid var(--border);
+background:var(--glass);
+color:white;
+cursor:pointer;
+display:inline-block;
+transition:.2s;
 }
-
-.logo span {
-    color: var(--blue);
+.btn:hover{transform:translateY(-3px)}
+.primary{
+background:linear-gradient(110deg,#347fff,#8754ed);
+border:none;
 }
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 28px;
+section{padding:55px 0;scroll-margin-top:80px}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:29px;margin-bottom:8px}
+.heading p{color:var(--muted);font-size:14px}
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:17px;
 }
-
-.nav-links a {
-    color: var(--muted);
-    font-size: 14px;
-    transition: .3s;
+.card{padding:23px;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#438cff88}
+.icon{font-size:30px;margin-bottom:15px}
+.card h3{margin-bottom:10px}
+.card p{font-size:13px;color:var(--muted);line-height:1.7}
+.tool{
+max-width:750px;
+margin:auto;
+padding:25px;
 }
-
-.nav-links a:hover {
-    color: var(--blue);
+.field{margin:17px 0}
+.field label{display:block;margin-bottom:9px;font-size:14px}
+.field input,.field select{
+width:100%;
+padding:13px;
+border:1px solid var(--border);
+border-radius:10px;
+background:#111c32;
+color:white;
+outline:none;
 }
-
-.menu-btn {
-    display: none;
-    border: 1px solid var(--border);
-    background: var(--glass);
-    color: white;
-    padding: 9px 12px;
-    border-radius: 10px;
+.field input:focus{border-color:var(--blue)}
+.field input::file-selector-button{
+background:#438cff;
+border:none;
+color:white;
+padding:8px;
+border-radius:7px;
+margin-right:10px;
 }
-
-/* GLASS */
-
-.glass {
-    background: var(--glass);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-radius: 20px;
-    box-shadow: 0 15px 45px rgba(0,0,0,.18);
+.note{
+padding:13px;
+border-radius:10px;
+background:#438cff17;
+border:1px solid #438cff55;
+color:#c1d9ff;
+font-size:13px;
+line-height:1.7;
+margin-bottom:15px;
 }
-
-/* HERO */
-
-.hero {
-    min-height: 570px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 80px 15px;
+.warning{
+padding:13px;
+border-radius:10px;
+background:#9e681c22;
+border:1px solid #e4aa4c66;
+color:#ffdfaa;
+font-size:13px;
+line-height:1.7;
+margin-bottom:17px;
 }
-
-.status {
-    border: 1px solid rgba(67,140,255,.4);
-    background: rgba(67,140,255,.1);
-    color: #83b6ff;
-    padding: 9px 17px;
-    border-radius: 30px;
-    font-size: 12px;
-    margin-bottom: 25px;
+#status{font-size:13px;color:#9fcaff;margin:15px 0;min-height:20px}
+.search{max-width:520px;margin:0 auto 22px}
+.search input{
+width:100%;
+padding:14px;
+border:1px solid var(--border);
+background:var(--glass);
+border-radius:11px;
+color:white;
 }
-
-.hero h1 {
-    font-size: clamp(36px, 8vw, 70px);
-    line-height: 1.15;
-    font-weight: 900;
+.scripts{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:17px;
 }
-
-.gradient {
-    background: linear-gradient(90deg,#48a0ff,#a46aff);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+.script{padding:21px}
+.script h3{margin:15px 0 8px}
+.script p{color:var(--muted);font-size:13px;min-height:42px}
+.tag{
+font-size:11px;
+color:#9bc8ff;
+background:#438cff22;
+padding:6px 10px;
+border-radius:20px;
 }
-
-.hero p {
-    max-width: 570px;
-    color: var(--muted);
-    line-height: 1.8;
-    margin: 22px 0 30px;
-    font-size: 15px;
+.script button{width:100%;margin-top:18px}
+.contact{
+max-width:650px;
+margin:auto;
+padding:28px;
+text-align:center;
 }
-
-.actions {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: center;
+.qr{
+width:min(300px,85%);
+display:block;
+margin:22px auto;
+padding:8px;
+background:white;
+border-radius:15px;
 }
-
-.btn {
-    padding: 13px 23px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--glass);
-    color: white;
-    transition: .3s;
+footer{
+text-align:center;
+border-top:1px solid var(--border);
+padding:30px;
+color:var(--muted);
+font-size:13px;
 }
-
-.btn-primary {
-    background: linear-gradient(120deg,#347fff,#8052ed);
-    border: none;
-    box-shadow: 0 5px 25px rgba(67,140,255,.25);
+@media(max-width:720px){
+.menu{display:block}
+.links{
+display:none;
+position:absolute;
+top:70px;left:0;
+width:100%;
+padding:22px;
+background:#0b1428;
+flex-direction:column;
 }
-
-.btn:hover {
-    transform: translateY(-3px);
-    filter: brightness(1.15);
-}
-
-/* SECTIONS */
-
-section {
-    padding: 65px 0;
-    scroll-margin-top: 75px;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 38px;
-}
-
-.section-title h2 {
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-.section-title p {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* ABOUT */
-
-.about-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 18px;
-}
-
-.about-card {
-    padding: 25px;
-    transition: .3s;
-}
-
-.about-card:hover,
-.script-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(67,140,255,.5);
-}
-
-.card-icon {
-    font-size: 30px;
-    margin-bottom: 18px;
-}
-
-.about-card h3 {
-    font-size: 17px;
-    margin-bottom: 12px;
-}
-
-.about-card p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-/* SCRIPTS */
-
-.search-box {
-    max-width: 550px;
-    margin: 0 auto 25px;
-}
-
-.search-box input {
-    width: 100%;
-    background: var(--glass);
-    border: 1px solid var(--border);
-    outline: none;
-    border-radius: 13px;
-    padding: 16px;
-    color: white;
-    font-size: 14px;
-}
-
-.search-box input:focus {
-    border-color: var(--blue);
-}
-
-.search-box input::placeholder {
-    color: #8491a9;
-}
-
-.script-grid {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 18px;
-}
-
-.script-card {
-    padding: 22px;
-    transition: .3s;
-}
-
-.script-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-
-.lua-icon {
-    background: rgba(67,140,255,.15);
-    padding: 12px;
-    border-radius: 12px;
-    font-weight: bold;
-    color: #79b0ff;
-}
-
-.tag {
-    font-size: 10px;
-    color: #87b8ff;
-    background: rgba(67,140,255,.13);
-    padding: 6px 10px;
-    border-radius: 20px;
-}
-
-.script-card h3 {
-    margin-bottom: 10px;
-    font-size: 17px;
-}
-
-.script-card p {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.7;
-    min-height: 45px;
-    margin-bottom: 20px;
-}
-
-.download-btn {
-    width: 100%;
-    border: none;
-    background: linear-gradient(100deg,#347fff,#8052ed);
-    padding: 12px;
-    border-radius: 10px;
-    color: white;
-    font-weight: bold;
-    transition: .3s;
-}
-
-.download-btn:hover {
-    opacity: .8;
-}
-
-.empty {
-    display: none;
-    text-align: center;
-    color: var(--muted);
-    padding: 30px;
-}
-
-/* FOOTER */
-
-footer {
-    border-top: 1px solid var(--border);
-    padding: 35px 0;
-    text-align: center;
-}
-
-footer p {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 2;
-}
-
-footer strong {
-    color: white;
-}
-
-/* ANIMATION */
-
-.reveal {
-    animation: appear .8s ease both;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* MOBILE */
-
-@media(max-width:750px) {
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        padding: 22px;
-        background: rgba(8,13,27,.97);
-        flex-direction: column;
-        gap: 22px;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .nav-links.active {
-        display: flex;
-    }
-
-    .menu-btn {
-        display: block;
-    }
-
-    .about-grid,
-    .script-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        min-height: 510px;
-    }
-
-    section {
-        padding: 50px 0;
-    }
+.links.active{display:flex}
+.grid,.scripts{grid-template-columns:1fr}
+.hero{min-height:440px}
+section{padding:42px 0}
 }
 </style>
 </head>
@@ -440,358 +245,376 @@ footer strong {
 <body>
 
 <header>
-    <div class="container navbar">
-        <a href="#home" class="logo">
-            ANHDEPZAI<span>.</span>
-        </a>
+<nav class="container">
+<a href="#home" class="logo">ANHDEPZAI<span>.</span></a>
 
-        <nav class="nav-links" id="navLinks">
-            <a href="#home">Trang chủ</a>
-            <a href="#about">Giới thiệu</a>
-            <a href="#scripts">Lua Scripts</a>
-            <a href="#contact">Liên hệ</a>
-        </nav>
+<div class="links" id="links">
+<a href="#home">Trang chủ</a>
+<a href="#about">Giới thiệu</a>
+<a href="#encryptor">Encryptor</a>
+<a href="#scripts">Lua Scripts</a>
+<a href="#contact">Zalo</a>
+</div>
 
-        <button class="menu-btn" id="menuBtn">☰</button>
-    </div>
+<button class="menu" id="menu">☰</button>
+</nav>
 </header>
 
 <main>
 
 <!-- HOME -->
-
 <section class="hero container" id="home">
-    <div class="status reveal">
-        ● ONLINE TOOLS & LUA LIBRARY
-    </div>
+<span class="badge">● ANHDEPZAI ONLINE TOOLS</span>
 
-    <h1 class="reveal">
-        ANHDEPZAI<br>
-        <span class="gradient">ONLINE TOOLS</span>
-    </h1>
+<h1>
+ANHDEPZAI<br>
+<span class="gradient">ONLINE TOOLS</span>
+</h1>
 
-    <p class="reveal">
-        Khám phá bộ sưu tập công cụ trực tuyến,
-        thư viện Lua Script và những dự án công nghệ
-        được phát triển bởi ANHDEPZAI.
-    </p>
+<p>
+Chào mừng đến với ANHDEPZAI.
+Khám phá các công cụ trực tuyến,
+Lua Script và những dự án công nghệ.
+</p>
 
-    <div class="actions reveal">
-        <a href="#scripts" class="btn btn-primary">
-            📥 Tải Lua Script
-        </a>
-
-        <a href="#about" class="btn">
-            ✨ Khám phá
-        </a>
-    </div>
+<div class="buttons">
+<a class="btn primary" href="#encryptor">🔐 Lua Encryptor</a>
+<a class="btn" href="#scripts">📂 Lua Library</a>
+</div>
 </section>
 
 <!-- ABOUT -->
-
 <section id="about">
-    <div class="container">
-        <div class="section-title">
-            <h2>Giới thiệu</h2>
-            <p>Welcome to ANHDEPZAI Project</p>
-        </div>
+<div class="container">
 
-        <div class="about-grid">
-            <div class="glass about-card">
-                <div class="card-icon">🚀</div>
-                <h3>Công cụ trực tuyến</h3>
-                <p>
-                    Không gian giới thiệu các công cụ,
-                    tiện ích và dự án công nghệ.
-                </p>
-            </div>
+<div class="heading">
+<h2>Giới thiệu</h2>
+<p>Welcome to ANHDEPZAI Project</p>
+</div>
 
-            <div class="glass about-card">
-                <div class="card-icon">💻</div>
-                <h3>Lua Development</h3>
-                <p>
-                    Chia sẻ các dự án Lua Script,
-                    mã nguồn và tài liệu lập trình.
-                </p>
-            </div>
+<div class="grid">
 
-            <div class="glass about-card">
-                <div class="card-icon">⚡</div>
-                <h3>Modern Design</h3>
-                <p>
-                    Giao diện Glassmorphism hiện đại,
-                    tối ưu cho điện thoại và máy tính.
-                </p>
-            </div>
-        </div>
-    </div>
+<div class="glass card">
+<div class="icon">🚀</div>
+<h3>Online Tools</h3>
+<p>Các công cụ trực tuyến tiện lợi, chạy ngay trên trình duyệt.</p>
+</div>
+
+<div class="glass card">
+<div class="icon">💻</div>
+<h3>Lua Development</h3>
+<p>Các dự án, tiện ích và thư viện dành cho lập trình Lua.</p>
+</div>
+
+<div class="glass card">
+<div class="icon">⚡</div>
+<h3>Modern Design</h3>
+<p>Giao diện Glassmorphism tương thích Android và PC.</p>
+</div>
+
+</div>
+</div>
 </section>
 
-<!-- LUA SCRIPTS -->
+<!-- ENCRYPTOR -->
+<section id="encryptor">
+<div class="container">
 
+<div class="heading">
+<h2>Lua Encryptor Online</h2>
+<p>ANHDEPZAI Encryption Tool</p>
+</div>
+
+<div class="glass tool">
+
+<div class="warning">
+<strong>Lưu ý:</strong> Công cụ này sử dụng AES-256-GCM để mã hóa tệp lưu trữ. Đây không phải LuaR Bytecode và file mã hóa không thể chạy trực tiếp trong GameGuardian. File test v2.lua sử dụng API GameGuardian nên cần chuyển đổi riêng để tương thích với trình duyệt.
+</div>
+
+<div class="field">
+<label>📂 Chọn file Lua hoặc file đã mã hóa</label>
+<input type="file" id="luaFile" accept=".lua,.enc">
+</div>
+
+<div class="field">
+<label>🔑 Nhập mật khẩu</label>
+<input type="password" id="password" placeholder="Nhập mật khẩu">
+</div>
+
+<div class="buttons">
+<button class="btn primary" id="encrypt">🔒 Mã hóa</button>
+<button class="btn" id="decrypt">🔓 Giải mã</button>
+</div>
+
+<div id="status"></div>
+
+<div class="note">
+Dữ liệu được xử lý trực tiếp trên thiết bị bằng Web Crypto API. Mật khẩu không được gửi lên máy chủ. Hãy lưu giữ mật khẩu của bạn.
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SCRIPTS -->
 <section id="scripts">
-    <div class="container">
-        <div class="section-title">
-            <h2>Lua Script Library</h2>
-            <p>Thư viện tải xuống các Lua Script</p>
-        </div>
+<div class="container">
 
-        <div class="search-box">
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="🔍 Tìm kiếm Lua Script..."
-            >
-        </div>
+<div class="heading">
+<h2>Lua Script Library</h2>
+<p>Thư viện Lua Script ANHDEPZAI</p>
+</div>
 
-        <div class="script-grid" id="scriptGrid">
+<div class="search">
+<input type="text" id="search" placeholder="🔍 Tìm kiếm Lua Script...">
+</div>
 
-            <div class="glass script-card"
-                 data-name="hello world lua">
-                <div class="script-top">
-                    <div class="lua-icon">LUA</div>
-                    <span class="tag">BASIC</span>
-                </div>
+<div class="scripts">
 
-                <h3>Hello World</h3>
-                <p>
-                    Script Lua cơ bản, minh họa cách
-                    sử dụng print và biến.
-                </p>
+<div class="glass script" data-name="hello world">
+<span class="tag">BASIC</span>
+<h3>Hello World</h3>
+<p>Ví dụ Lua cơ bản.</p>
+<button class="btn primary sample" data-file="hello.lua">⬇ Tải Script</button>
+</div>
 
-                <button class="download-btn"
-                    data-file="hello.lua">
-                    ⬇ Tải xuống
-                </button>
-            </div>
+<div class="glass script" data-name="table inspector">
+<span class="tag">UTILITY</span>
+<h3>Table Inspector</h3>
+<p>Kiểm tra dữ liệu Lua Table.</p>
+<button class="btn primary sample" data-file="table.lua">⬇ Tải Script</button>
+</div>
 
-            <div class="glass script-card"
-                 data-name="table inspector lua">
-                <div class="script-top">
-                    <div class="lua-icon">LUA</div>
-                    <span class="tag">UTILITY</span>
-                </div>
+<div class="glass script" data-name="string tools">
+<span class="tag">UTILITY</span>
+<h3>String Tools</h3>
+<p>Các hàm xử lý chuỗi Lua.</p>
+<button class="btn primary sample" data-file="string.lua">⬇ Tải Script</button>
+</div>
 
-                <h3>Table Inspector</h3>
-                <p>
-                    Công cụ kiểm tra và hiển thị
-                    dữ liệu của Lua table.
-                </p>
-
-                <button class="download-btn"
-                    data-file="table_inspector.lua">
-                    ⬇ Tải xuống
-                </button>
-            </div>
-
-            <div class="glass script-card"
-                 data-name="string tools lua">
-                <div class="script-top">
-                    <div class="lua-icon">LUA</div>
-                    <span class="tag">UTILITY</span>
-                </div>
-
-                <h3>String Tools</h3>
-                <p>
-                    Một số hàm xử lý chuỗi Lua
-                    cơ bản và tiện dụng.
-                </p>
-
-                <button class="download-btn"
-                    data-file="string_tools.lua">
-                    ⬇ Tải xuống
-                </button>
-            </div>
-
-        </div>
-
-        <div class="empty" id="empty">
-            Không tìm thấy Script phù hợp!
-        </div>
-    </div>
+</div>
+</div>
 </section>
 
 <!-- CONTACT -->
-
 <section id="contact">
-    <div class="container">
-        <div class="glass" style="padding:35px;text-align:center">
-            <h2>Liên hệ & Kết nối</h2>
+<div class="container">
 
-            <p style="color:#a5b1c9;margin:18px 0 25px">
-                Theo dõi các dự án và cập nhật mới nhất.
-            </p>
+<div class="heading">
+<h2>Kết nối với ANHDEPZAI</h2>
+<p>Quét QR để kết bạn qua Zalo</p>
+</div>
 
-            <div class="actions">
-                <a class="btn btn-primary"
-                   href="https://github.com/anhdepzai360"
-                   target="_blank" rel="noopener">
-                    GitHub
-                </a>
+<div class="glass contact">
+<span class="badge">ZALO CONTACT</span>
 
-                <a class="btn"
-                   href="https://t.me/anhdepzai360"
-                   target="_blank" rel="noopener">
-                    Telegram
-                </a>
-            </div>
-        </div>
-    </div>
+<img class="qr" src="zalo-qr.png" alt="QR Zalo ANHDEPZAI">
+
+<p style="color:var(--muted);margin-bottom:20px">
+Mở Zalo → Quét mã QR → Kết bạn
+</p>
+
+<a class="btn primary"
+href="https://t.me/anhdepzai360"
+target="_blank" rel="noopener">
+✈ Telegram hỗ trợ
+</a>
+</div>
+
+</div>
 </section>
 
 </main>
 
 <footer>
-    <div class="container">
-        <p>
-            <strong>ANHDEPZAI.</strong>
-            © <span id="year"></span> All Rights Reserved.
-        </p>
-        <p>Developed with ❤️ by ANHDEPZAI</p>
-    </div>
+<strong style="color:white">ANHDEPZAI.</strong>
+<p>© <span id="year"></span> All Rights Reserved.</p>
+<p>Developed by ANHDEPZAI 🇻🇳</p>
 </footer>
 
 <script>
 
-// MOBILE MENU
+// MENU
+const menu=document.getElementById("menu");
+const links=document.getElementById("links");
 
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
+menu.onclick=()=>links.classList.toggle("active");
 
-menuBtn.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
+document.querySelectorAll(".links a").forEach(a=>{
+a.onclick=()=>links.classList.remove("active");
 });
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-    });
+// YEAR
+document.getElementById("year").textContent=new Date().getFullYear();
+
+// SEARCH
+document.getElementById("search").addEventListener("input",function(){
+const q=this.value.toLowerCase();
+
+document.querySelectorAll(".script").forEach(card=>{
+card.style.display=card.dataset.name.includes(q)?"block":"none";
+});
 });
 
-// SEARCH SCRIPTS
-
-const searchInput = document.getElementById("searchInput");
-const cards = document.querySelectorAll(".script-card");
-const empty = document.getElementById("empty");
-
-searchInput.addEventListener("input", () => {
-    const query = searchInput.value.toLowerCase().trim();
-    let count = 0;
-
-    cards.forEach(card => {
-        const name = card.dataset.name;
-        const show = name.includes(query);
-
-        card.style.display = show ? "block" : "none";
-
-        if (show) count++;
-    });
-
-    empty.style.display = count === 0 ? "block" : "none";
-});
-
-// LUA SCRIPT DATABASE
-
-const scripts = {
-
-"hello.lua": `-- ANHDEPZAI
--- Hello World Lua Script
-
+// SAMPLE SCRIPTS
+const samples={
+"hello.lua":`-- ANHDEPZAI
 local name = "ANHDEPZAI"
-
 print("Hello World!")
-print("Welcome to " .. name)
-
+print("Welcome to "..name)
 `,
-
-"table_inspector.lua": `-- ANHDEPZAI
--- Table Inspector
-
-local function inspect(tbl)
-    if type(tbl) ~= "table" then
-        print("Value is not a table")
-        return
-    end
-
-    for key, value in pairs(tbl) do
-        print(tostring(key) .. " = " .. tostring(value))
-    end
-end
-
-local example = {
-    name = "ANHDEPZAI",
-    version = "1.0",
-    language = "Lua"
+"table.lua":`-- ANHDEPZAI
+local data = {
+ name = "ANHDEPZAI",
+ version = "1.0"
 }
 
-inspect(example)
-
+for k,v in pairs(data) do
+ print(k,v)
+end
 `,
-
-"string_tools.lua": `-- ANHDEPZAI
--- String Tools
-
-local function reverseString(str)
-    return string.reverse(str)
+"string.lua":`-- ANHDEPZAI
+local function reverse(s)
+ return string.reverse(s)
 end
 
-local function toUpper(str)
-    return string.upper(str)
-end
-
-local function toLower(str)
-    return string.lower(str)
-end
-
-print(reverseString("ANHDEPZAI"))
-print(toUpper("hello"))
-print(toLower("LUA SCRIPT"))
-
+print(reverse("ANHDEPZAI"))
 `
 };
 
-// DOWNLOAD FUNCTION
-
-function downloadLua(filename) {
-    const content = scripts[filename];
-
-    if (!content) {
-        alert("Không tìm thấy file Lua!");
-        return;
-    }
-
-    const blob = new Blob(
-        [content],
-        { type: "text/plain;charset=utf-8" }
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = filename;
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+function download(content,name,type="text/plain"){
+const blob=new Blob([content],{type});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download=name;
+a.click();
+URL.revokeObjectURL(url);
 }
 
-// ATTACH DOWNLOAD BUTTONS
-
-document.querySelectorAll(".download-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-        downloadLua(btn.dataset.file);
-    });
+document.querySelectorAll(".sample").forEach(btn=>{
+btn.onclick=()=>{
+download(samples[btn.dataset.file],btn.dataset.file);
+};
 });
 
-// CURRENT YEAR
+// AES-256-GCM
+const encoder=new TextEncoder();
+const decoder=new TextDecoder();
 
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+async function makeKey(password,salt){
+const material=await crypto.subtle.importKey(
+"raw",encoder.encode(password),"PBKDF2",false,["deriveKey"]
+);
+
+return crypto.subtle.deriveKey(
+{
+name:"PBKDF2",
+salt:salt,
+iterations:250000,
+hash:"SHA-256"
+},
+material,
+{name:"AES-GCM",length:256},
+false,
+["encrypt","decrypt"]
+);
+}
+
+const status=document.getElementById("status");
+
+document.getElementById("encrypt").onclick=async()=>{
+const file=document.getElementById("luaFile").files[0];
+const password=document.getElementById("password").value;
+
+if(!file||!password){
+status.textContent="Vui lòng chọn file và nhập mật khẩu.";
+return;
+}
+
+if(!crypto.subtle){
+status.textContent="Trình duyệt cần hỗ trợ Web Crypto qua HTTPS.";
+return;
+}
+
+try{
+status.textContent="Đang mã hóa...";
+
+const data=await file.arrayBuffer();
+const salt=crypto.getRandomValues(new Uint8Array(16));
+const iv=crypto.getRandomValues(new Uint8Array(12));
+const key=await makeKey(password,salt);
+
+const encrypted=await crypto.subtle.encrypt(
+{name:"AES-GCM",iv:iv},
+key,
+data
+);
+
+const header=encoder.encode("ADZENC01");
+
+const output=new Uint8Array(
+header.length+salt.length+iv.length+encrypted.byteLength
+);
+
+output.set(header,0);
+output.set(salt,8);
+output.set(iv,24);
+output.set(new Uint8Array(encrypted),36);
+
+download(output,file.name+".enc","application/octet-stream");
+
+status.textContent="Mã hóa thành công!";
+}catch(e){
+status.textContent="Lỗi mã hóa: "+e.message;
+}
+};
+
+document.getElementById("decrypt").onclick=async()=>{
+const file=document.getElementById("luaFile").files[0];
+const password=document.getElementById("password").value;
+
+if(!file||!password){
+status.textContent="Vui lòng chọn file và nhập mật khẩu.";
+return;
+}
+
+if(!crypto.subtle){
+status.textContent="Trình duyệt cần hỗ trợ Web Crypto qua HTTPS.";
+return;
+}
+
+try{
+status.textContent="Đang giải mã...";
+
+const data=new Uint8Array(await file.arrayBuffer());
+
+if(decoder.decode(data.slice(0,8))!=="ADZENC01"){
+throw new Error("File không đúng định dạng.");
+}
+
+const salt=data.slice(8,24);
+const iv=data.slice(24,36);
+const cipher=data.slice(36);
+
+const key=await makeKey(password,salt);
+
+const decrypted=await crypto.subtle.decrypt(
+{name:"AES-GCM",iv:iv},
+key,
+cipher
+);
+
+const name=file.name.replace(/\.enc$/i,"")||"decrypted.lua";
+
+download(decrypted,name);
+
+status.textContent="Giải mã thành công!";
+}catch(e){
+status.textContent="Sai mật khẩu hoặc file bị lỗi.";
+}
+};
 
 </script>
-
 </body>
 </html>
