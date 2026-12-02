@@ -1,138 +1,315 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d1b">
-<title>ANHDEPZAI Lua Protector</title>
+<title>ANHDEPZAI LuaR Protector</title>
 <style>
 :root{color-scheme:dark;--bg:#080d1b;--panel:#111a2d;--line:#263653;--blue:#55b7ff;--violet:#9876ff;--muted:#9aabc4;--text:#eef5ff}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 14px;background:radial-gradient(ellipse at 12% 0%,#1a3158 0,transparent 42%),radial-gradient(ellipse at 100% 30%,#251a50 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:780px;margin:auto}.brand{text-align:center;margin:10px 0 25px}.logo{font-size:clamp(28px,7vw,40px);font-weight:950;letter-spacing:2px;background:linear-gradient(90deg,#65d5ff,#a18aff);background-clip:text;color:transparent}.sub{color:var(--muted);letter-spacing:2px;font-size:12px}
+main{max-width:780px;margin:auto}.brand{text-align:center;margin:10px 0 25px}
+
+.logo{
+  position:relative;
+  display:inline-block;
+  font-size:clamp(28px,7vw,40px);
+  font-weight:950;
+  letter-spacing:2px;
+  background:linear-gradient(
+    90deg,
+    #65d5ff,
+    #9876ff,
+    #ff75c8,
+    #65d5ff
+  );
+  background-size:300% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 8px #55b7ff88);
+  animation:
+    logoGradient 5s linear infinite,
+    logoGlow 2.5s ease-in-out infinite,
+    logoFloat 3s ease-in-out infinite;
+}
+
+.logo::after{
+  content:attr(data-text);
+  position:absolute;
+  inset:0;
+  color:transparent;
+  background:linear-gradient(
+    110deg,
+    transparent 35%,
+    #ffffff 50%,
+    transparent 65%
+  );
+  background-size:250% 100%;
+  background-position:-150% 0;
+  -webkit-background-clip:text;
+  background-clip:text;
+  animation:shineSweep 3s ease-in-out infinite;
+  pointer-events:none;
+}
+
+@keyframes logoGradient{
+  to{background-position:300% 0}
+}
+
+@keyframes shineSweep{
+  0%{background-position:-150% 0}
+  65%,100%{background-position:150% 0}
+}
+
+@keyframes logoGlow{
+  0%,100%{filter:drop-shadow(0 0 6px #55b7ff88)}
+  50%{filter:drop-shadow(0 0 19px #9876ff)}
+}
+
+@keyframes logoFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-3px)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .logo,.logo::after{animation:none}
+}
+
+.sub{color:var(--muted);letter-spacing:2px;font-size:12px}
 .panel{background:linear-gradient(145deg,rgba(20,32,54,.97),rgba(12,19,35,.97));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 55px #0007}
 h2{font-size:17px;margin:0 0 13px}label{font-weight:650;display:block;margin:16px 0 7px}.drop{display:block;border:1.5px dashed #4a6b9d;border-radius:15px;padding:23px 12px;text-align:center;background:#0b1426;cursor:pointer}.drop.drag{border-color:var(--blue);background:#102441}.drop strong{display:block;font-size:16px}.drop small,.hint{color:var(--muted);font-size:12px}input[type=file]{display:none}.fileinfo{font-size:13px;color:#bdcce1;margin-top:10px;overflow-wrap:anywhere}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{width:100%;border:1px solid var(--line);background:#091326;color:var(--text);border-radius:11px;padding:12px;font:inherit;outline:none}.field:focus{border-color:var(--blue)}
-.versions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:9px}.ver{display:flex;align-items:center;gap:8px;margin:0;padding:11px;border:1px solid var(--line);border-radius:10px;background:#0b1426;font-size:13px}.ver input{accent-color:#67caff;width:17px;height:17px}
+.field{width:100%;border:1px solid var(--line);background:#091326;color:var(--text);border-radius:11px;padding:12px;font:inherit;outline:none}.field:focus{border-color:var(--blue)}
 button{width:100%;border:0;border-radius:12px;padding:14px 16px;margin-top:20px;font:800 15px system-ui;color:#06101d;background:linear-gradient(90deg,#5ed2ff,#9d8aff);cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
 .status{display:none;margin-top:14px;padding:12px;border-radius:11px;background:#0a1628;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}.status.show{display:block}
-.progress{height:7px;background:#263653;border-radius:20px;overflow:hidden;margin-top:12px;display:none}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5ed2ff,#a18aff);transition:width .15s}
+.progress{height:7px;background:#263653;border-radius:20px;overflow:hidden;margin-top:12px;display:none}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5ed2ff,#a18aff);transition:width .2s}
 .footer{text-align:center;color:#7486a2;font-size:12px;margin:18px 0}
-@media(max-width:560px){.row{grid-template-columns:1fr}.versions{grid-template-columns:repeat(2,1fr)}.panel{padding:16px}}
 </style>
 </head>
 <body>
 <main>
-<header class="brand"><div class="logo">ANHDEPZAI</div><div class="sub">LUA PROTECTOR · HTML EDITION</div></header>
+<header class="brand"><div class="logo" data-text="ANHDEPZAI">ANHDEPZAI</div><div class="sub">LUAR BYTECODE PROTECTOR · HTML EDITION</div></header>
 <section class="panel">
 <h2>📂 Chọn file Lua gốc</h2>
-<label class="drop" id="drop"><strong>Chạm để chọn file hoặc thả file vào đây</strong><small>Chọn tệp .lua từ thiết bị</small><input id="file" type="file" accept=".lua,text/plain"></label>
+<label class="drop" id="drop"><strong>Chạm để chọn file hoặc thả file vào đây</strong><small>Chọn file .lua dạng văn bản</small><input id="file" type="file" accept=".lua,text/plain"></label>
 <div class="fileinfo" id="fileinfo">Chưa chọn file.</div>
-<div class="row">
-<div><label for="outname">Tên file xuất</label><input class="field" id="outname" value="ANHDEPZAI_Protected"></div>
-<div><label for="multi">Định dạng tên</label><select class="field" id="multi"><option value="suffix">Tên gốc + phiên bản</option><option value="fixed">Tên tùy chỉnh</option></select></div>
-</div>
-<label>Chọn phiên bản Lua</label>
-<div class="versions">
-<label class="ver"><input type="checkbox" value="5.1" checked> Lua 5.1</label>
-<label class="ver"><input type="checkbox" value="5.2"> Lua 5.2</label>
-<label class="ver"><input type="checkbox" value="5.3"> Lua 5.3</label>
-<label class="ver"><input type="checkbox" value="5.4"> Lua 5.4</label>
-<label class="ver"><input type="checkbox" value="5.5"> Lua 5.5</label>
-</div>
-<p class="hint">Chọn một hoặc nhiều phiên bản. Mỗi phiên bản sẽ tạo một file .lua riêng.</p>
-<button id="go" disabled>🔐 MÃ HÓA VÀ XUẤT FILE LUA</button>
+<label for="outname">Tên file xuất</label>
+<input class="field" id="outname" value="ANHDEPZAI_Protected_52_✅.lua">
+<label for="profile">Bộ biên dịch</label>
+<select class="field" id="profile"><option value="52">Lua 5.2.1 · ESC Lua R</option></select>
+<p class="hint">Website dùng Lua 5.2.1 chạy trong trình duyệt để gọi load() và string.dump(), sau đó áp dụng quy trình đóng gói của file test v2.lua.</p>
+<button id="go" disabled>⚡ BIÊN DỊCH & XUẤT BYTECODE LUAR</button>
 <div class="progress" id="progress"><i id="bar"></i></div>
 <div class="status" id="status"></div>
 </section>
-<div class="footer">ANHDEPZAI · Xử lý trực tiếp trên trình duyệt</div>
+<div class="footer">ANHDEPZAI · Lua 5.2.1 compiler chạy trên trình duyệt</div>
 </main>
+
+<script src="https://cdn.jsdelivr.net/gh/MaddieM4/weblua@master/build/weblua-0.1.5.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-let chosen=null;
-function status(s){$('status').textContent=s;$('status').classList.toggle('show',!!s)}
-function setFile(f){if(!f)return;chosen=f;$('fileinfo').textContent=`Đã chọn: ${f.name} · ${f.size.toLocaleString('vi-VN')} byte`;$('outname').value=f.name.replace(/\.lua$/i,'')+'_Protected';$('go').disabled=false;status('')}
+let chosen=null,luaReady=false;
+function show(s){$('status').textContent=s;$('status').classList.toggle('show',!!s)}
+function setFile(f){if(!f)return;chosen=f;$('fileinfo').textContent=`Đã chọn: ${f.name} · ${f.size.toLocaleString('vi-VN')} byte`;$('outname').value=f.name.replace(/\.lua$/i,'')+'_52_✅.lua';$('go').disabled=!luaReady;show('')}
 $('file').addEventListener('change',e=>setFile(e.target.files[0]));
 const drop=$('drop');
 drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag')});
 drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));
 drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');setFile(e.dataTransfer.files[0])});
 
-function bxor(a,b){let r=0;for(let i=0;i<8;i++){let p=2**i;if((Math.floor(a/p)%2)!==(Math.floor(b/p)%2))r+=p}return r}
-function randomBytes(n){const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,v=>v||1)}
-function stepMask(key,i,salt,prev){
- const n=key.length,kBase=key[(i-1)%n],kShift=key[(i+salt-1)%n];
- const modMix=(i*37+salt*11+prev*7)%256,m1=bxor(kBase,modMix),m2=(m1+kShift+(i%13))%256;
- return bxor(m2,(salt*19+i)%256);
+function bytesToLuaLiteral(bytes){return '"'+Array.from(bytes,b=>'\\'+String(b).padStart(3,'0')).join('')+'"'}
+function hexToBytes(hex){const a=new Uint8Array(hex.length/2);for(let i=0;i<a.length;i++)a[i]=parseInt(hex.slice(i*2,i*2+2),16);return a}
+function makeHeader(){
+ const d=new Date(),p=n=>String(n).padStart(2,'0');
+ const stamp=`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+ return `\n\n\n\n\n-- 🇦 🇳 🇭 🇩 🇪 🇵 🇿 🇦 🇮\n\n-- Zalo: 0334741203\n\n-- Made by ANHDEPZAI 🇻🇳 (anh2k9VN)\n\n-- CONTACT & SUPPORT: Telegram\n\n-- Telegram chat: t.me/anhdepzai360\n\n--Telegram: t.me/anhdepzai36\n\n--Tik tok: https://www.tiktok.com/@anh_dep_zai36?_r=1&_t=ZS-9BTutYlqnhM\n\n--Discord: https://discord.gg/sJdZuHVf\n\n┌───────────☄◌☄───────────┐\n\n  𝙼𝚊𝚍𝚎 𝚏𝚘𝚛: 𝙷𝚒𝚕𝚕 𝙲𝚕𝚒𝚖𝚋 𝚁𝚊𝚌𝚒𝚗𝚐 𝟸\n\n        𝙶𝚊𝚖𝚎 𝚟𝚎𝚛𝚜𝚒𝚘𝚗: 1.76.1\n\n      ${stamp}\n\n       𝙳𝚎𝚟𝚎𝚕𝚘𝚙𝚎𝚛: 𝙰𝙽𝙷𝙳𝙴𝙿𝚉𝙰𝙸\n\n          𝙼𝚊𝚍𝚎 𝙸𝚗 𝚅𝚒𝚎𝚝𝚗𝚊𝚖\n\n└───────────☄◌☄───────────┘\n\n\n\n`;
 }
-function escaped(bytes){return bytes.map(v=>'\\'+String(v).padStart(3,'0')).join('')}
-function encryptSource(src,version){
- const raw=Array.from(new TextEncoder().encode(src)),key=randomBytes(24),salt=randomBytes(1)[0],enc=[];
- let h1=0,h2=1,prev=salt;
- for(let i=1;i<=raw.length;i++){const b=raw[i-1],c=bxor(b,stepMask(key,i,salt,prev));enc.push(c);prev=c;h1=(h1*137+b)%2147483647;h2=(h2*257+b+i)%2147483647}
- // Vòng giải mã kiểm tra trước khi xuất, theo checksum và thuật toán của file Lua gốc.
- let d1=0,d2=1,p=salt,decoded=[];
- for(let i=1;i<=enc.length;i++){let c=bxor(enc[i-1],stepMask(key,i,salt,p));decoded.push(c);p=enc[i-1];d1=(d1*137+c)%2147483647;d2=(d2*257+c+i)%2147483647}
- if(d1!==h1||d2!==h2||decoded.length!==raw.length||decoded.some((v,i)=>v!==raw[i]))throw Error('Tự kiểm tra giải mã thất bại.');
- const header=`\n\n\n\n\n-- 🇦 🇳 🇭 🇩 🇪 🇵 🇿 🇦 🇮\n\n-- Zalo: 0334741203\n\n-- Made by ANHDEPZAI 🇻🇳 (anh2k9VN)\n\n-- CONTACT & SUPPORT: Telegram\n\n-- Telegram chat: t.me/anhdepzai360\n\n--Telegram: t.me/anhdepzai36\n\n--Tik tok: https://www.tiktok.com/@anh_dep_zai36?_r=1&_t=ZS-9BTutYlqnhM\n\n--Discord: https://discord.gg/sJdZuHVf\n\n┌───────────☄◌☄───────────┐\n\n  𝙼𝚊𝚍𝚎 𝚏𝚘𝚛: 𝙷𝚒𝚕𝚕 𝙲𝚕𝚒𝚖𝚋 𝚁𝚊𝚌𝚒𝚗𝚐 𝟸\n\n        𝙶𝚊𝚖𝚎 𝚟𝚎𝚛𝚜𝚒𝚘𝚗: 1.76.1\n\n      ${new Date().toLocaleString('vi-VN')}\n\n       𝙳𝚎𝚟𝚎𝚕𝚘𝚙𝚎𝚛: 𝙰𝙽𝙷𝙳𝙴𝙿𝚉𝙰𝙸\n\n          𝙼𝚊𝚍𝚎 𝙸𝚗 𝚅𝚒𝚎𝚝𝚗𝚊𝚖\n\n└───────────☄◌☄───────────┘\n\n\n\n`;
- const vars=`local _INFO=${JSON.stringify(header)}\nlocal _K,_B,_S,_C1,_C2,_L="${escaped(key)}","${escaped(enc)}",${salt},${h1},${h2},${raw.length}\n`;
- const loader=`
-local _t,_p,_c=type,pcall,string.char
-local _fnL=loadstring or load
-if _t(_fnL)~="function" then error("ANHDEPZAI: Lua loader error") end
-local function _x(a,b)
+const BASE_BODY_52_PLUS = String.raw`
+local _t, _p, _c, _d = type, pcall, string.char, string.dump
+local _env = _ENV or _G or (getfenv and getfenv(0))
+local _p1 = _c(108, 111, 97, 100)
+local _p2 = _c(115, 116, 114, 105, 110, 103)
+local _fnL = _env and (_env[_p1] or _env[_p2])
+if _t(_fnL) ~= _c(102, 117, 110, 99, 116, 105, 111, 110) then
+    error(_c(76, 111, 97, 100, 101, 114, 32, 101, 114, 114, 111, 114))
+end
+if _t(_d) == _c(102, 117, 110, 99, 116, 105, 111, 110) and _p(_d, _fnL) then
+    error(_c(72, 111, 111, 107, 32, 101, 114, 114, 111, 114))
+end
+
+local _x = (function()
+    local _expr = _c(114,101,116,117,114,110,32,102,117,110,99,116,105,111,110,40,97,44,98,41,32,114,101,116,117,114,110,32,40,97,126,98,41,38,48,120,70,70,32,101,110,100)
+    local _okC, _f = _p(_fnL, _expr)
+    if _okC and _t(_f) == _c(102, 117, 110, 99, 116, 105, 111, 110) then
+        local ok, fn = _p(_f)
+        if ok and _t(fn) == _c(102, 117, 110, 99, 116, 105, 111, 110) then return fn end
+    end
+    if bit32 and bit32.bxor then
+        return function(a, b) return bit32.bxor(a, b) % 256 end
+    end
+    if bit and bit.bxor then
+        return function(a, b) return bit.bxor(a, b) % 256 end
+    end
+    return function(a, b)
+        local r = 0
+        for i = 0, 7 do
+            local p = 2 ^ i
+            if ((a / p) % 2 >= 1) ~= ((b / p) % 2 >= 1) then r = r + p end
+        end
+        return r
+    end
+end)()
+
+local function _msk(kb, ks, i, s, pv)
+    local mm = (i * 37 + s * 11 + pv * 7) % 256
+    local m1 = _x(kb, mm)
+    local m2 = (m1 + ks + (i % 13)) % 256
+    return _x(m2, (s * 19 + i) % 256)
+end
+
+local _n, _o, _h1, _h2, _pv = #_K, {}, 0, 1, _S
+for i = 1, #_B do
+    local _ce = _B:byte(i)
+    local _kb = _K:byte(((i - 1) % _n) + 1)
+    local _ks = _K:byte(((i + _S - 1) % _n) + 1)
+    local _c1 = _x(_ce, _msk(_kb, _ks, i, _S, _pv))
+    _o[i] = _c(_c1)
+    _pv = _ce
+    _h1 = (_h1 * 137 + _c1) % 2147483647
+    _h2 = (_h2 * 257 + _c1 + i) % 2147483647
+end
+
+if _h1 ~= _C1 or _h2 ~= _C2 or #_o ~= _L then
+    _B, _K, _o = nil, nil, nil
+    error(_c(83, 99, 114, 105, 112, 116, 32, 101, 114, 114, 111, 114))
+end
+
+local _mid = math.floor(#_o / 2)
+local _partA = table.concat(_o, "", 1, _mid)
+local _partB = table.concat(_o, "", _mid + 1, #_o)
+_B, _K, _S, _C1, _C2, _L, _o = nil, nil, nil, nil, nil, nil, nil
+
+local function _runChunk(a, b, ...)
+    local _lk, _er
+    if _ENV then
+        _lk, _er = _fnL(a .. b, _c(61, 104, 105, 100, 100, 101, 110), _c(98, 116), _ENV)
+    else
+        _lk, _er = _fnL(a .. b)
+    end
+    a, b = nil, nil
+    if _t(_lk) ~= _c(102, 117, 110, 99, 116, 105, 111, 110) then
+        error(tostring(_er))
+    end
+    return _lk(...)
+end
+
+return _runChunk(_partA, _partB, ...)`;
+function createLuaJob(sourceBytes,keyBytes,salt,headerText){
+ const sourceLit=bytesToLuaLiteral(sourceBytes),keyLit=bytesToLuaLiteral(keyBytes),headerLit=bytesToLuaLiteral(new TextEncoder().encode(headerText)),bodyLit=bytesToLuaLiteral(new TextEncoder().encode(BASE_BODY_52_PLUS));
+ return `
+local source=${sourceLit}
+local key=${keyLit}
+local salt=${salt}
+local headerText=${headerLit}
+local body=${bodyLit}
+local function bxor(a,b)
+ if bit32 and bit32.bxor then return bit32.bxor(a,b)%256 end
+ if bit and bit.bxor then return bit.bxor(a,b)%256 end
  local r=0
- for i=0,7 do local q=2^i if (math.floor(a/q)%2)~=(math.floor(b/q)%2) then r=r+q end end
+ for i=0,7 do local p=2^i if ((a/p)%2>=1)~=((b/p)%2>=1) then r=r+p end end
  return r
 end
-local function _msk(kb,ks,i,s,pv)
- local mm=(i*37+s*11+pv*7)%256
- local m1=_x(kb,mm)
+local function stepMask(keyBytes,i,s,prev)
+ local n=#keyBytes
+ local kb=keyBytes:byte(((i-1)%n)+1)
+ local ks=keyBytes:byte(((i+s-1)%n)+1)
+ local mm=(i*37+s*11+prev*7)%256
+ local m1=bxor(kb,mm)
  local m2=(m1+ks+(i%13))%256
- return _x(m2,(s*19+i)%256)
+ return bxor(m2,(s*19+i)%256)
 end
-local _n,_o,_h1,_h2,_pv=#_K,{},0,1,_S
-for i=1,#_B do
- local _ce=_B:byte(i)
- local _kb=_K:byte(((i-1)%_n)+1)
- local _ks=_K:byte(((i+_S-1)%_n)+1)
- local _v=_x(_ce,_msk(_kb,_ks,i,_S,_pv))
- _o[i]=_c(_v);_pv=_ce
- _h1=(_h1*137+_v)%2147483647
- _h2=(_h2*257+_v+i)%2147483647
+local func,syntaxErr=load(source,"=(load)","t",_ENV)
+if not func then return "ERROR:SOURCE:"..tostring(syntaxErr) end
+local ok,raw=pcall(string.dump,func,true)
+if not ok or not raw then ok,raw=pcall(string.dump,func) end
+if not ok or not raw then return "ERROR:DUMP_SOURCE:"..tostring(raw) end
+local enc={}
+local h1,h2,prev=0,1,salt
+for i=1,#raw do
+ local b=raw:byte(i)
+ local c=bxor(b,stepMask(key,i,salt,prev))
+ enc[i]=c
+ prev=c
+ h1=(h1*137+b)%2147483647
+ h2=(h2*257+b+i)%2147483647
 end
-if _h1~=_C1 or _h2~=_C2 or #_o~=_L then error("ANHDEPZAI: Script error") end
-local _source=table.concat(_o)
-_K,_B,_o=nil,nil,nil
-local _fn,_err=_fnL(_source)
-_source=nil
-if _t(_fn)~="function" then error(_err or "ANHDEPZAI: cannot load source") end
-return _fn(...)
+local back={}
+local bh1,bh2,bprev=0,1,salt
+for i=1,#enc do
+ local c=bxor(enc[i],stepMask(key,i,salt,bprev))
+ back[i]=c
+ bprev=enc[i]
+ bh1=(bh1*137+c)%2147483647
+ bh2=(bh2*257+c+i)%2147483647
+end
+if bh1~=h1 or bh2~=h2 or #back~=#raw then return "ERROR:VERIFY" end
+for i=1,#raw do if back[i]~=raw:byte(i) then return "ERROR:VERIFY_BYTES" end end
+local function toEscaped(s)
+ local out={}
+ for i=1,#s do out[i]=string.format("\\\\%03d",s:byte(i)) end
+ return table.concat(out)
+end
+local headerConst=string.format("local _INFO = %q\\n",headerText)
+local encParts={}
+for i=1,#enc do encParts[i]=string.char(enc[i]) end
+local encString=table.concat(encParts)
+local vars=string.format('local _K,_B,_S,_C1,_C2,_L="%s","%s",%d,%d,%d,%d\\n',toEscaped(key),toEscaped(encString),salt,h1,h2,#raw)
+local loaderCode=headerConst..vars..body
+local loaderFunc,lerr=load(loaderCode,"=(loader)","t",_ENV)
+if not loaderFunc then return "ERROR:LOADER:"..tostring(lerr) end
+local dok,dres=pcall(string.dump,loaderFunc,true)
+if not dok or not dres then dok,dres=pcall(string.dump,loaderFunc) end
+if not dok or not dres then return "ERROR:DUMP_LOADER:"..tostring(dres) end
+local hex={}
+for i=1,#dres do hex[i]=string.format("%02X",dres:byte(i)) end
+return table.concat(hex)
 `;
- return `-- ANHDEPZAI PROTECTED LUA | Profile ${version}\n${vars}${loader}`;
 }
-function download(content,name){const blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name.endsWith('.lua')?name:name+'.lua';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function initializeLua(){
+ try{
+  if(!window.Lua||typeof Lua.initialize!=='function')throw new Error('Không tải được Lua 5.2.1 compiler. Hãy mở website khi có Internet.');
+  Lua.initialize('stdin',()=>{},(s)=>console.error(s));
+  const v=Lua.exec('return _VERSION');
+  if(!v||v[0]!=='Lua 5.2')throw new Error('Runtime không phải Lua 5.2: '+String(v&&v[0]));
+  luaReady=true;
+  $('go').disabled=!chosen;
+  show('Compiler đã sẵn sàng: '+v[0]+' · string.dump() khả dụng.');
+ }catch(e){show('Lỗi khởi tạo compiler: '+e.message)}
+}
+window.addEventListener('load',initializeLua);
 $('go').addEventListener('click',async()=>{
- if(!chosen)return;
- const versions=[...document.querySelectorAll('.ver input:checked')].map(x=>x.value);
- if(!versions.length){status('Chọn ít nhất một phiên bản Lua.');return}
- $('go').disabled=true;$('progress').style.display='block';$('bar').style.width='5%';
+ if(!chosen||!luaReady)return;
+ $('go').disabled=true;$('progress').style.display='block';$('bar').style.width='8%';show('Đang đọc mã nguồn và khởi tạo Lua 5.2.1…');
  try{
   let src=await chosen.text();if(src.charCodeAt(0)===0xFEFF)src=src.slice(1);
-  if(!src.trim())throw Error('File Lua đang rỗng.');
-  if(src.includes('\u0000'))throw Error('File đầu vào không phải Lua source dạng văn bản.');
-  const base=$('outname').value.trim()||'ANHDEPZAI_Protected';
-  const outputs=[];
-  for(let i=0;i<versions.length;i++){
-   const v=versions[i],tag=v.replace('.','');
-   const content=encryptSource(src,v);
-   const name=versions.length>1?`${base}_${tag}_✅.lua`:`${base}.lua`;
-   download(content,name);outputs.push(name);
-   $('bar').style.width=`${Math.round((i+1)/versions.length*100)}%`;
-   await new Promise(r=>setTimeout(r,120));
-  }
-  status(`ĐÃ HOÀN TẤT\nSố phiên bản: ${versions.length}\n${outputs.map(x=>'• '+x).join('\n')}\nDung lượng nguồn: ${new TextEncoder().encode(src).length.toLocaleString('vi-VN')} byte`);
- }catch(e){status('LỖI: '+e.message)}
- finally{$('go').disabled=false}
+  if(!src.trim())throw new Error('File nguồn rỗng.');
+  const sourceBytes=new TextEncoder().encode(src),keyBytes=crypto.getRandomValues(new Uint8Array(24)),salt=crypto.getRandomValues(new Uint8Array(1))[0]||1;
+  $('bar').style.width='25%';show('Đang biên dịch mã nguồn bằng load()…');
+  const job=createLuaJob(sourceBytes,Array.from(keyBytes),salt,makeHeader());
+  const result=Lua.exec(job);
+  $('bar').style.width='75%';
+  const outputHex=result&&result[0];
+  if(typeof outputHex!=='string')throw new Error('Lua compiler không trả về bytecode.');
+  if(outputHex.startsWith('ERROR:'))throw new Error(outputHex);
+  if(!outputHex.startsWith('1B4C756152'))throw new Error('Chữ ký bytecode không đúng ESC Lua R: '+outputHex.slice(0,10));
+  const bytes=hexToBytes(outputHex);
+  const name=$('outname').value.trim()||'ANHDEPZAI_Protected_52_✅.lua';
+  const blob=new Blob([bytes],{type:'application/octet-stream'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=name.toLowerCase().endsWith('.lua')?name:name+'.lua';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  $('bar').style.width='100%';
+  show(`HOÀN TẤT\nĐịnh dạng: Lua 5.2 bytecode\nChữ ký: 1B 4C 75 61 52 (ESC Lua R)\nKích thước: ${bytes.length.toLocaleString('vi-VN')} byte\nFile: ${a.download}\nĐã biên dịch loader, đóng gói payload, và tự kiểm tra giải mã.`);
+ }catch(e){show('KHÔNG THỂ XUẤT FILE\n'+e.message)}
+ finally{$('go').disabled=!chosen||!luaReady}
 });
 </script>
 </body>
